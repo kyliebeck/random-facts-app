@@ -1,4 +1,4 @@
-//Communicates with the Useless Facts API.
+//Communicates with the Useless Facts API to retrieve random facts.
 
 export async function getRandomFact(){
     //api request to the Useless Facts API to get a random fact
