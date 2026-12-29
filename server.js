@@ -1,7 +1,7 @@
 //Handles incoming HTTP requests and responses.
 import express from 'express';
 import dotenv from 'dotenv';
-import { getRandomFact } from './services/factsService.js';
+import { generateFact } from './generateFact.js';
 
 dotenv.config();
 
@@ -25,17 +25,13 @@ app.post('/facts', (req, res) => {
     });
     //Initiate background processing
     //calls your asynchronour service function, which returns a promise.
-    getRandomFact()
-    //handle successful processing
-    //once the promise resolves, the retrieved fact is logged to the console.
-    .then((fact) => {
-      console.log("Random Fact:", fact);
+    generateFact()
       //handle unsuccessful processing
       //if the API request fails, the error is caught and logged 
+      .catch((error) => {
+          console.error("Error generating fact:", error.message);
+    
     })
-     .catch((error) => {
-        console.error("Error retrieving random fact:", error.message);
-      });
 });
 
 app.listen(PORT, () => {
